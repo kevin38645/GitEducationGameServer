@@ -1,0 +1,25 @@
+{
+  "leaderBoardType": "ClearStageBestRecord",
+  "stageName": "Version Control and Git",
+  "leaderBoardData": [
+    {
+      "playerName": "stage2 - player1",
+      "playerStar": 3,
+      "playerScore": 33333,
+      "playerClearTime": 399
+    },
+    {
+      "playerName": "stage2 - player2",
+      "playerStar": 2,
+      "playerScore": 2222,
+      "playerClearTime": 222
+    },
+    {
+      "playerName": "stage2 - player3",
+      "playerStar": 1,
+      "playerScore": 1111,
+      "playerClearTime": 123
+    }
+  ]
+}
+

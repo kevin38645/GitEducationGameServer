@@ -1,0 +1,20 @@
+{
+  "leaderBoardType": "GameProcess",
+  "leaderBoardData": [
+    {
+      "playerName": "GameProcess - tester1",
+      "gameProcess": 123,
+      "playTime": 605
+    },
+    {
+      "playerName": "GameProcess - tester2",
+      "gameProcess": 456,
+      "playTime": 1200
+    },
+    {
+      "playerName": "GameProcess - tester3",
+      "gameProcess": 1,
+      "playTime": 754
+    }
+  ]
+}

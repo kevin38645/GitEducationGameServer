@@ -1,0 +1,20 @@
+{
+  "leaderBoardType": "TotalScore",
+  "leaderBoardData": [
+    {
+      "playerName": "TotalScore - Man1",
+      "totalScore": 777777,
+      "playTime": 3333
+    },
+    {
+      "playerName": "TotalScore - Man2",
+      "totalScore": 888888,
+      "playTime": 5555
+    },
+    {
+      "playerName": "TotalScore - Man3",
+      "totalScore": 999999,
+      "playTime": 7777
+    }
+  ]
+}

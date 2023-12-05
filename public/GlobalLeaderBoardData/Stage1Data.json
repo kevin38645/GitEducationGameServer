@@ -1,0 +1,25 @@
+{
+  "leaderBoardType": "ClearStageBestRecord",
+  "stageName": "Game Introduction",
+  "leaderBoardData": [
+    {
+      "playerName": "stage1 - player1",
+      "playerStar": 4,
+      "playerScore": 4567,
+      "playerClearTime": 100
+    },
+    {
+      "playerName": "stage1 - player2",
+      "playerStar": 2,
+      "playerScore": 12345,
+      "playerClearTime": 300
+    },
+    {
+      "playerName": "stage1 - player3",
+      "playerStar": 1,
+      "playerScore": 222222,
+      "playerClearTime": 1234
+    }
+  ]
+}
+

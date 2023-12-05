@@ -1,8 +1,14 @@
 const mongoose = require('mongoose')
 
-const genericDataSchema = new mongoose.Schema({
+const DefaultDataSchema = new mongoose.Schema({
   key: { type: String },
   data: mongoose.Schema.Types.Mixed,
+});
+
+const GlobalLeaderBoardDataSchema = new mongoose.Schema({
+  leaderBoardType: { type: String, require: true},
+  stageName: { type: String, require: false },
+  leaderBoardData: mongoose.Schema.Types.Mixed
 });
 
 const PlayerSaveDataSchema = new mongoose.Schema({
@@ -11,11 +17,13 @@ const PlayerSaveDataSchema = new mongoose.Schema({
   saveData: mongoose.Schema.Types.Mixed,
 });
 
-const GameDefaultDataModel = mongoose.model('DefaultData', genericDataSchema);
+const GameDefaultDataModel = mongoose.model('DefaultData', DefaultDataSchema);
+const GlobalLeaderBoardDataModel = mongoose.model('GlobalLeaderBoardData', GlobalLeaderBoardDataSchema);
 const PlayerSaveDataModel = mongoose.model('PlayerSaveData', PlayerSaveDataSchema);
 
 
 module.exports = {
   GameDefaultDataModel,
-  PlayerSaveDataModel
+  PlayerSaveDataModel,
+  GlobalLeaderBoardDataModel
 }
