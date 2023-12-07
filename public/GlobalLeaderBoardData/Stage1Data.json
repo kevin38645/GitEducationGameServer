@@ -5,7 +5,7 @@
     {
       "playerName": "stage1 - player1",
       "playerStar": 4,
-      "playerScore": 4567,
+      "playerScore": 44444,
       "playerClearTime": 100
     },
     {
@@ -16,10 +16,15 @@
     },
     {
       "playerName": "stage1 - player3",
+      "playerStar": 2,
+      "playerScore": 12345,
+      "playerClearTime": 300
+    },
+    {
+      "playerName": "NewPlayer",
       "playerStar": 1,
-      "playerScore": 222222,
-      "playerClearTime": 1234
+      "playerScore": 12345,
+      "playerClearTime": 300
     }
   ]
 }
-

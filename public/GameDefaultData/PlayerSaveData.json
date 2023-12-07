@@ -39,7 +39,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Version Control and Git"]
         },
         {
           "stageName": "Version Control and Git",
@@ -66,7 +66,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Create Local Repository"]
         },
         {
           "stageName": "Create Local Repository",
@@ -93,7 +93,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Basic Staging Area"]
         },
         {
           "stageName": "Basic Staging Area",
@@ -120,7 +120,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Advanced Staging Area"]
         },
         {
           "stageName": "Advanced Staging Area",
@@ -147,7 +147,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Creating First Version"]
         },
         {
           "stageName": "Creating First Version",
@@ -201,7 +201,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Switching Project Versions"]
         },
         {
           "stageName": "Git Branching Basics",
@@ -228,7 +228,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Git Branching Basics"]
         },
         {
           "stageName": "Fast-Forward Merging",
@@ -255,7 +255,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Fast-Forward Merging"]
         },
         {
           "stageName": "Auto Merging",
@@ -282,7 +282,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Auto Merging"]
         },
         {
           "stageName": "Merge Conflicts",
@@ -309,7 +309,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Merge Conflicts"]
         },
         {
           "stageName": "Create Remote Repository",
@@ -336,7 +336,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Create Remote Repository"]
         },
         {
           "stageName": "Push to Remote Branches",
@@ -363,7 +363,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Push to Remote Branches"]
         },
         {
           "stageName": "Keep Branches in Sync",
@@ -390,7 +390,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Keep Branches in Sync"]
         },
         {
           "stageName": "Preparation for Merging",
@@ -417,7 +417,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Preparation for Merging"]
         },
         {
           "stageName": "Creating a Pull Request",
@@ -444,7 +444,7 @@
               "playerClearTime": 0
             }
           ],
-          "nextUnlockStageNameList": []
+          "nextUnlockStageNameList": ["Creating a Pull Request"]
         },
         {
           "stageName": "Review and Merge Pull Requests",

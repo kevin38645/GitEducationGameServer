@@ -1,0 +1,25 @@
+{
+  "leaderBoardType": "GameProgress",
+  "leaderBoardData": [
+    {
+      "playerName": "GameProgress - tester1",
+      "gameProgress": 123,
+      "playTime": 605
+    },
+    {
+      "playerName": "GameProgress - tester2",
+      "gameProgress": 456,
+      "playTime": 1200
+    },
+    {
+      "playerName": "GameProgress - tester3",
+      "gameProgress": 456,
+      "playTime": 754
+    },
+    {
+      "playerName": "NewPlayer",
+      "gameProgress": 777,
+      "playTime": 77777
+    }
+  ]
+}

@@ -24,14 +24,14 @@ async function insertGameDefaultData() {
     });
     console.log("資料庫連接成功");
 
-    // const playerSaveData = fs.readFileSync(
-    //   "public/GameDefaultData/PlayerSaveData.json"
-    // );
-    // defaultPlayerSaveData = JSON.parse(playerSaveData);
-    // await GameDefaultDataModel.findOneAndReplace(
-    //   { key: "player-save-data" },
-    //   defaultPlayerSaveData
-    // );
+    const playerSaveData = fs.readFileSync(
+      "public/GameDefaultData/PlayerSaveData.json"
+    );
+    defaultPlayerSaveData = JSON.parse(playerSaveData);
+    await GameDefaultDataModel.findOneAndReplace(
+      { key: "player-save-data" },
+      defaultPlayerSaveData
+    );
 
     console.log("資料庫初始化成功！");
   } catch (err) {
@@ -53,24 +53,94 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
   const stageName = req.query.stageName;
 
   if (leaderBoardType == "ClearStageBestRecord") {
-    console.log("using: " + leaderBoardType + " & " + stageName);
     GlobalLeaderBoardDataModel.findOne({
       leaderBoardType: leaderBoardType,
       stageName: stageName,
     }).then((result) => {
-      //console.log("found: \n" + result);
+      // playerScore descending, playerClearTime ascending
+      let sortedData = result.leaderBoardData.sort(function (a, b) {
+        return (
+          b.playerScore - a.playerScore || a.playerClearTime - b.playerClearTime
+        );
+      });
 
-      res.json({ returnLeaderBoardData: result.leaderBoardData });
+      let place = 1;
+      let placeList = [];
+      for (let i = 0; i < sortedData.length; i++) {c
+        if (
+          i > 0 &&
+          sortedData[i].playerScore === sortedData[i - 1].playerScore &&
+          sortedData[i].playerClearTime === sortedData[i - 1].playerClearTime
+        ) {
+          placeList.push(placeList[i - 1]);
+        } else {
+          placeList.push(place);
+        }
+
+        place++;
+      }
+
+      res.json({
+        placeList: placeList,
+        returnLeaderBoardData: sortedData,
+      });
     });
   } else {
-    console.log("using: " + leaderBoardType);
-
     GlobalLeaderBoardDataModel.findOne({
       leaderBoardType: leaderBoardType,
     }).then((result) => {
-      //console.log("found: \n" + result);
+      let sortedData;
+      let placeList = [];
 
-      res.json({ returnLeaderBoardData: result.leaderBoardData });
+      if (leaderBoardType == "GameProgress") {
+        // gameProgress descending, playTime ascending
+        sortedData = result.leaderBoardData.sort(function (a, b) {
+          return b.gameProgress - a.gameProgress || a.playTime - b.playTime;
+        });
+
+        let place = 1;
+
+        for (let i = 0; i < sortedData.length; i++) {
+          if (
+            i > 0 &&
+            sortedData[i].gameProgress === sortedData[i - 1].gameProgress &&
+            sortedData[i].playTime === sortedData[i - 1].playTime
+          ) {
+            placeList.push(placeList[i - 1]);
+          } else {
+            placeList.push(place);
+          }
+
+          place++;
+        }
+
+      } else if (leaderBoardType == "TotalScore") {
+        // totalScore descending, playTime ascending
+        sortedData = result.leaderBoardData.sort(function (a, b) {
+          return b.totalScore - a.totalScore || a.playTime - b.playTime;
+        });
+
+        let place = 1;
+
+        for (let i = 0; i < sortedData.length; i++) {
+          if (
+            i > 0 &&
+            sortedData[i].totalScore === sortedData[i - 1].totalScore &&
+            sortedData[i].playTime === sortedData[i - 1].playTime
+          ) {
+            placeList.push(placeList[i - 1]);
+          } else {
+            placeList.push(place);
+          }
+
+          place++;
+        }
+      }
+
+      res.json({
+        placeList: placeList,
+        returnLeaderBoardData: sortedData,
+      });
     });
   }
 });
