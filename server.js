@@ -2,9 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const fs = require("fs");
 const bodyParser = require("body-parser");
-const {
-  updateLeaderBoardData
-} = require("./requestFunction")
+const { updateLeaderBoardData, updatePlayerSaveData } = require("./requestFunction");
 
 const {
   GameDefaultDataModel,
@@ -148,60 +146,47 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
 
 app.post("/UpdateGlobalLeaderBoardData", function (req, res) {
   console.log("POST UpdateGlobalLeaderBoardData");
-  console.log(req.body);
+  // console.log(req.body);
 
   const { leaderBoardType } = req.body;
+  let newPlayerData = null;
   switch (leaderBoardType) {
     case "GameProgress":
-      //req.body;
-
-
+      newPlayerData = {
+        playerName: req.body.playerName,
+        gameProgress: parseInt(req.body.gameProgress),
+        playTime: parseInt(req.body.playTime),
+      };
+      stageName = "";
       break;
     case "TotalScore":
-      //req.body;
-      const newPlayerData = {
+      newPlayerData = {
         playerName: req.body.playerName,
         totalScore: parseInt(req.body.totalScore),
         playTime: parseInt(req.body.playTime),
       };
-      
-      updateLeaderBoardData(newPlayerData);
-
-      //const result = await GlobalLeaderBoardDataModel.findOne({leaderBoardType: 'TotalScore'});
-      //console.log(result.leaderBoardData);
-      /*(err, foundDocument) => {
-          if (err) {
-            console.error('Error finding document:', err);
-          } else {
-            let index = foundDocument.leaderBoardData.findIndex((item)=> item.playerName == newPlayerData.playerName)
-            if(index != -1){
-              foundDocument.leaderBoardData[index] = newPlayerData;
-            }else{
-              foundDocument.leaderBoardData.push(newPlayerData);
-            }
-      
-            // 保存更新後的文檔
-            foundDocument.save((saveErr, savedDocument) => {
-              if (saveErr) {
-                console.error('Error saving document:', saveErr);
-              } else {
-                console.log('Document saved:', savedDocument);
-              }
-            });
-          }
-        }*/
-      res.json({result: true})
+      stageName = "";
       break;
     case "ClearStageBestRecord":
+      newPlayerData = {
+        playerName: req.body.playerName,
+        playerStar: parseInt(req.body.playerStar),
+        playerScore: parseInt(req.body.playerScore),
+        playerClearTime: parseInt(req.body.playerClearTime)
+      };
+      stageName = req.body.stageName;
       break;
-
-    
   }
+
+  updateLeaderBoardData(leaderBoardType, newPlayerData, stageName);
+  res.json({ result: "Completed : " + stageName });
 });
 
 app.post("/UpdatePlayerData", function (req, res) {
   console.log("POST UpdatePlayerData");
-  //const { leaderBoardType } = req.body;
+  const { userName, saveData } = req.body;
+  updatePlayerSaveData(userName, saveData);
+  res.json({ result: "PlayerSaveData Uploaded"});
 });
 
 app.post("/signUp", function (req, res) {

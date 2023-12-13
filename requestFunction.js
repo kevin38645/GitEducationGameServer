@@ -4,11 +4,23 @@ const {
   GlobalLeaderBoardDataModel,
 } = require("./modelDesign");
 
-async function updateLeaderBoardData(newPlayerData) {
+async function updateLeaderBoardData(
+  leaderBoardType,
+  newPlayerData,
+  stageName = ""
+) {
   try {
-    const result = await GlobalLeaderBoardDataModel.findOne({
-      leaderBoardType: "TotalScore",
-    });
+    let result;
+    if (stageName == "") {
+      result = await GlobalLeaderBoardDataModel.findOne({
+        leaderBoardType: leaderBoardType,
+      });
+    } else {
+      result = await GlobalLeaderBoardDataModel.findOne({
+        leaderBoardType: leaderBoardType,
+        stageName: stageName,
+      });
+    }
 
     let index = result.leaderBoardData.findIndex(
       (item) => item.playerName == newPlayerData.playerName
@@ -20,10 +32,29 @@ async function updateLeaderBoardData(newPlayerData) {
       result.leaderBoardData.push(newPlayerData);
     }
 
-    await GlobalLeaderBoardDataModel.findOneAndUpdate(
-      { leaderBoardType: "TotalScore" },
-      { $set: { leaderBoardData: result.leaderBoardData } },
-      { new: true }
+    if (stageName == "") {
+      await GlobalLeaderBoardDataModel.findOneAndUpdate(
+        { leaderBoardType: leaderBoardType },
+        { $set: { leaderBoardData: result.leaderBoardData } },
+        { new: true }
+      );
+    } else {
+      await GlobalLeaderBoardDataModel.findOneAndUpdate(
+        { leaderBoardType: leaderBoardType, stageName: stageName },
+        { $set: { leaderBoardData: result.leaderBoardData } },
+        { new: true }
+      );
+    }
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+async function updatePlayerSaveData(userName, saveData) {
+  try {
+    await PlayerSaveDataModel.findOneAndUpdate(
+      { username: userName },
+      { $set: { saveData: JSON.parse(saveData) } },
     );
   } catch (error) {
     console.error("Error:", error);
@@ -32,4 +63,5 @@ async function updateLeaderBoardData(newPlayerData) {
 
 module.exports = {
   updateLeaderBoardData,
+  updatePlayerSaveData,
 };
