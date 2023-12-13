@@ -2,6 +2,9 @@ const express = require("express");
 const mongoose = require("mongoose");
 const fs = require("fs");
 const bodyParser = require("body-parser");
+const {
+  updateLeaderBoardData
+} = require("./requestFunction")
 
 const {
   GameDefaultDataModel,
@@ -66,7 +69,7 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
 
       let place = 1;
       let placeList = [];
-      for (let i = 0; i < sortedData.length; i++) {c
+      for (let i = 0; i < sortedData.length; i++) {
         if (
           i > 0 &&
           sortedData[i].playerScore === sortedData[i - 1].playerScore &&
@@ -91,7 +94,6 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
     }).then((result) => {
       let sortedData;
       let placeList = [];
-
       if (leaderBoardType == "GameProgress") {
         // gameProgress descending, playTime ascending
         sortedData = result.leaderBoardData.sort(function (a, b) {
@@ -113,7 +115,6 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
 
           place++;
         }
-
       } else if (leaderBoardType == "TotalScore") {
         // totalScore descending, playTime ascending
         sortedData = result.leaderBoardData.sort(function (a, b) {
@@ -143,6 +144,64 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
       });
     });
   }
+});
+
+app.post("/UpdateGlobalLeaderBoardData", function (req, res) {
+  console.log("POST UpdateGlobalLeaderBoardData");
+  console.log(req.body);
+
+  const { leaderBoardType } = req.body;
+  switch (leaderBoardType) {
+    case "GameProgress":
+      //req.body;
+
+
+      break;
+    case "TotalScore":
+      //req.body;
+      const newPlayerData = {
+        playerName: req.body.playerName,
+        totalScore: parseInt(req.body.totalScore),
+        playTime: parseInt(req.body.playTime),
+      };
+      
+      updateLeaderBoardData(newPlayerData);
+
+      //const result = await GlobalLeaderBoardDataModel.findOne({leaderBoardType: 'TotalScore'});
+      //console.log(result.leaderBoardData);
+      /*(err, foundDocument) => {
+          if (err) {
+            console.error('Error finding document:', err);
+          } else {
+            let index = foundDocument.leaderBoardData.findIndex((item)=> item.playerName == newPlayerData.playerName)
+            if(index != -1){
+              foundDocument.leaderBoardData[index] = newPlayerData;
+            }else{
+              foundDocument.leaderBoardData.push(newPlayerData);
+            }
+      
+            // 保存更新後的文檔
+            foundDocument.save((saveErr, savedDocument) => {
+              if (saveErr) {
+                console.error('Error saving document:', saveErr);
+              } else {
+                console.log('Document saved:', savedDocument);
+              }
+            });
+          }
+        }*/
+      res.json({result: true})
+      break;
+    case "ClearStageBestRecord":
+      break;
+
+    
+  }
+});
+
+app.post("/UpdatePlayerData", function (req, res) {
+  console.log("POST UpdatePlayerData");
+  //const { leaderBoardType } = req.body;
 });
 
 app.post("/signUp", function (req, res) {
