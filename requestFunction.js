@@ -26,12 +26,28 @@ async function updateLeaderBoardData(
       (item) => item.playerName == newPlayerData.playerName
     );
 
+    //Found -> Replace 
     if (index != -1) {
-      result.leaderBoardData[index] = newPlayerData;
+      switch(leaderBoardType){
+        case "GameProgress":
+          if(result.leaderBoardData[index].gameProgress < newPlayerData.gameProgress){
+            result.leaderBoardData[index] = newPlayerData;
+          }
+          break;
+        case "TotalScore":
+          if(result.leaderBoardData[index].totalScore < newPlayerData.totalScore){
+            result.leaderBoardData[index] = newPlayerData;
+          }
+          break;
+        case "ClearStageBestRecord":
+          result.leaderBoardData[index] = newPlayerData;
+          break;
+      }
     } else {
       result.leaderBoardData.push(newPlayerData);
     }
 
+    // Stage or TotalProgress/Score
     if (stageName == "") {
       await GlobalLeaderBoardDataModel.findOneAndUpdate(
         { leaderBoardType: leaderBoardType },

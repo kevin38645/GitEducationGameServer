@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const fs = require("fs");
 const bodyParser = require("body-parser");
+const cors = require("cors");
 const { updateLeaderBoardData, updatePlayerSaveData } = require("./requestFunction");
 
 const {
@@ -16,9 +17,16 @@ const app = express();
 let defaultPlayerSaveData;
 
 async function insertGameDefaultData() {
-  const url = "mongodb://localhost:27017/GEG-database";
-
+  console.log("Server 端成功進入");
   try {
+    const username = process.env.MONGO_USERNAME;
+    const password = process.env.MONGO_PASSWORD;
+    const hostname = process.env.MONGO_HOSTNAME;
+    const port = process.env.MONGO_PORT;
+    const database = process.env.MONGO_DB;
+
+    const url = `mongodb://${username}:${password}@${hostname}:${port}/${database}`;
+
     await mongoose.connect(url, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
@@ -40,13 +48,39 @@ async function insertGameDefaultData() {
   }
 }
 
+
+
 insertGameDefaultData();
 
 // 使用 body-parser 中間件來解析 application/x-www-form-urlencoded 格式的數據
 // 這是獲取WWWform必要的解析
 app.use(bodyParser.urlencoded({ extended: true }));
 
+// 配置 CORS
+app.use(cors({
+  origin: 'http://140.134.25.64:5050' // 允許 Unity 遊戲網頁的跨域請求
+}));
+
+
+
 app.get("/", (req, res) => res.send("Hello World!"));
+app.get("/hello", function (req, res) {
+  const username = "kevin";
+  const password = "aPassword";
+
+  PlayerSaveDataModel.findOne({ username: username }).then((result) => {
+    if (!result) {
+      PlayerSaveDataModel.create({
+        username: username,
+        password: password,
+        saveData: null,
+      });
+      res.json({ status: "successful" });
+    } else {
+      res.json({ status: "already sign up" });
+    }
+  });
+});
 
 app.get("/getGlobalLeaderBoardData", function (req, res) {
   console.log("Get getGlobalLeaderBoardData");
@@ -227,9 +261,12 @@ app.post("/login", function (req, res) {
   });
 });
 
-app.listen(5050, "0.0.0.0", (err) => {
+
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, (err) => {
   if (!err) {
-    console.log("connect 5050");
+    console.log(`Server is running on port ${PORT}`);
   } else console.log(err);
 });
 
