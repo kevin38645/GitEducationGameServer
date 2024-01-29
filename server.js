@@ -3,6 +3,8 @@ const mongoose = require("mongoose");
 const fs = require("fs");
 const bodyParser = require("body-parser");
 const cors = require("cors");
+const myPackage = require('./package.json');
+
 const { updateLeaderBoardData, updatePlayerSaveData } = require("./requestFunction");
 
 const {
@@ -17,11 +19,10 @@ const app = express();
 let defaultPlayerSaveData;
 
 async function insertGameDefaultData() {
-  console.log("Server 端成功進入");
   try {
     const username = process.env.MONGO_USERNAME;
     const password = process.env.MONGO_PASSWORD;
-    const hostname = process.env.MONGO_HOSTNAME;
+    const hostname = process.env.MONGO_HOST;
     const port = process.env.MONGO_PORT;
     const database = process.env.MONGO_DB;
 
@@ -31,24 +32,18 @@ async function insertGameDefaultData() {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
-    console.log("資料庫連接成功");
 
-    const playerSaveData = fs.readFileSync(
-      "public/GameDefaultData/PlayerSaveData.json"
-    );
-    defaultPlayerSaveData = JSON.parse(playerSaveData);
-    await GameDefaultDataModel.findOneAndReplace(
-      { key: "player-save-data" },
-      defaultPlayerSaveData
+    defaultPlayerSaveData = await GameDefaultDataModel.findOne(
+      { key: "player-save-data" }
     );
 
-    console.log("資料庫初始化成功！");
+    console.log("資料庫連接、初始化成功");
+    console.log("歡迎使用 GEG-Server！目前版本: " + myPackage.version);
+
   } catch (err) {
     console.log("err! : " + err);
   }
 }
-
-
 
 insertGameDefaultData();
 
@@ -60,8 +55,6 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cors({
   origin: 'http://140.134.25.64:5050' // 允許 Unity 遊戲網頁的跨域請求
 }));
-
-
 
 app.get("/", (req, res) => res.send("Hello World!"));
 app.get("/hello", function (req, res) {
@@ -88,6 +81,8 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
   const stageName = req.query.stageName;
 
   if (leaderBoardType == "ClearStageBestRecord") {
+    console.log("Input: " + leaderBoardType + ' : ' + stageName);
+
     GlobalLeaderBoardDataModel.findOne({
       leaderBoardType: leaderBoardType,
       stageName: stageName,
@@ -180,7 +175,6 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
 
 app.post("/UpdateGlobalLeaderBoardData", function (req, res) {
   console.log("POST UpdateGlobalLeaderBoardData");
-  // console.log(req.body);
 
   const { leaderBoardType } = req.body;
   let newPlayerData = null;
