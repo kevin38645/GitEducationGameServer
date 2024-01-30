@@ -3,14 +3,18 @@ const mongoose = require("mongoose");
 const fs = require("fs");
 const bodyParser = require("body-parser");
 const cors = require("cors");
-const myPackage = require('./package.json');
+const myPackage = require("./package.json");
 
-const { updateLeaderBoardData, updatePlayerSaveData } = require("./requestFunction");
+const {
+  updateLeaderBoardData,
+  updatePlayerSaveData,
+} = require("./requestFunction");
 
 const {
   GameDefaultDataModel,
   PlayerSaveDataModel,
   GlobalLeaderBoardDataModel,
+  EventDataModel,
 } = require("./modelDesign");
 
 const app = express();
@@ -33,13 +37,12 @@ async function insertGameDefaultData() {
       useUnifiedTopology: true,
     });
 
-    defaultPlayerSaveData = await GameDefaultDataModel.findOne(
-      { key: "player-save-data" }
-    );
+    defaultPlayerSaveData = await GameDefaultDataModel.findOne({
+      key: "player-save-data",
+    });
 
     console.log("資料庫連接、初始化成功");
     console.log("歡迎使用 GEG-Server！目前版本: " + myPackage.version);
-
   } catch (err) {
     console.log("err! : " + err);
   }
@@ -52,25 +55,30 @@ insertGameDefaultData();
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // 配置 CORS
-app.use(cors({
-  origin: 'http://140.134.25.64:5050' // 允許 Unity 遊戲網頁的跨域請求
-}));
+app.use(
+  cors({
+    origin: "http://140.134.25.64:5050", // 允許 Unity 遊戲網頁的跨域請求
+  })
+);
 
 app.get("/", (req, res) => res.send("Hello World!"));
-app.get("/hello", function (req, res) {
-  const username = "kevin";
-  const password = "aPassword";
+app.post("/SendEventTracker", function (req, res) {
+  console.log("SendEventTracker");
+  const { eventData } = req.body;
+  let transformData = JSON.parse(eventData);
 
-  PlayerSaveDataModel.findOne({ username: username }).then((result) => {
-    if (!result) {
-      PlayerSaveDataModel.create({
-        username: username,
-        password: password,
-        saveData: null,
-      });
-      res.json({ status: "successful" });
-    } else {
-      res.json({ status: "already sign up" });
+  EventDataModel.create({ 
+    player: transformData.player, 
+    eventName: transformData.eventName, 
+    eventResult: transformData.eventResult, 
+    gameScene: transformData.gameScene, 
+    eventTime: new Date(transformData.eventTime)
+  }).catch((e) => {
+    console.log("create failed" + e);
+    res.status(500).send("error");
+  }).then(result => {
+    if(result != undefined){
+      res.status(200).send("success");
     }
   });
 });
@@ -81,7 +89,7 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
   const stageName = req.query.stageName;
 
   if (leaderBoardType == "ClearStageBestRecord") {
-    console.log("Input: " + leaderBoardType + ' : ' + stageName);
+    console.log("Input: " + leaderBoardType + " : " + stageName);
 
     GlobalLeaderBoardDataModel.findOne({
       leaderBoardType: leaderBoardType,
@@ -200,7 +208,7 @@ app.post("/UpdateGlobalLeaderBoardData", function (req, res) {
         playerName: req.body.playerName,
         playerStar: parseInt(req.body.playerStar),
         playerScore: parseInt(req.body.playerScore),
-        playerClearTime: parseInt(req.body.playerClearTime)
+        playerClearTime: parseInt(req.body.playerClearTime),
       };
       stageName = req.body.stageName;
       break;
@@ -214,7 +222,7 @@ app.post("/UpdatePlayerData", function (req, res) {
   console.log("POST UpdatePlayerData");
   const { userName, saveData } = req.body;
   updatePlayerSaveData(userName, saveData);
-  res.json({ result: "PlayerSaveData Uploaded"});
+  res.json({ result: "PlayerSaveData Uploaded" });
 });
 
 app.post("/signUp", function (req, res) {
@@ -254,8 +262,6 @@ app.post("/login", function (req, res) {
     }
   });
 });
-
-
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, (err) => {

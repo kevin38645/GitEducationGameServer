@@ -17,13 +17,23 @@ const PlayerSaveDataSchema = new mongoose.Schema({
   saveData: mongoose.Schema.Types.Mixed,
 });
 
+const EventDataSchema = new mongoose.Schema({
+  player: { type: String },
+  eventName: { type: String },
+  eventResult: { type: String },
+  gameScene: { type: String },
+  eventTime: { type: Date }
+});
+
 const GameDefaultDataModel = mongoose.model('DefaultData', DefaultDataSchema);
 const GlobalLeaderBoardDataModel = mongoose.model('GlobalLeaderBoardData', GlobalLeaderBoardDataSchema);
 const PlayerSaveDataModel = mongoose.model('PlayerSaveData', PlayerSaveDataSchema);
+const EventDataModel = mongoose.model('EventData', EventDataSchema);
 
 
 module.exports = {
   GameDefaultDataModel,
   PlayerSaveDataModel,
-  GlobalLeaderBoardDataModel
+  GlobalLeaderBoardDataModel,
+  EventDataModel
 }

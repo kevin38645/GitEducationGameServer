@@ -1,6 +1,6 @@
 {
-  "name": "ajax_server",
-  "version": "0.8.5",
+  "name": "kevin-geg-server",
+  "version": "0.9.1",
   "description": "",
   "main": "server.js",
   "scripts": {
