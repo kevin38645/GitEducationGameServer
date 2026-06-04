@@ -20,7 +20,7 @@ const PlayerSaveDataSchema = new mongoose.Schema({
 const EventDataSchema = new mongoose.Schema({
   player: { type: String },
   eventName: { type: String },
-  eventResult: { type: String },
+  eventDetail: { type: String },
   gameScene: { type: String },
   eventTime: { type: Date }
 });

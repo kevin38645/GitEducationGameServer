@@ -4,6 +4,7 @@ const fs = require("fs");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const myPackage = require("./package.json");
+const path = require("path");
 
 const {
   updateLeaderBoardData,
@@ -24,13 +25,16 @@ let defaultPlayerSaveData;
 
 async function insertGameDefaultData() {
   try {
-    const username = process.env.MONGO_USERNAME;
-    const password = process.env.MONGO_PASSWORD;
-    const hostname = process.env.MONGO_HOST;
-    const port = process.env.MONGO_PORT;
-    const database = process.env.MONGO_DB;
+    // Deploy Network Setting
+    // const username = process.env.MONGO_USERNAME;
+    // const password = process.env.MONGO_PASSWORD;
+    // const hostname = process.env.MONGO_HOST;
+    // const port = process.env.MONGO_PORT;
+    // const database = process.env.MONGO_DB;
+    // const url = `mongodb://${username}:${password}@${hostname}:${port}/${database}`;
 
-    const url = `mongodb://${username}:${password}@${hostname}:${port}/${database}`;
+    // Testing Local Setting
+    const url = `mongodb://localhost:27017/GEG-database`;
 
     await mongoose.connect(url, {
       useNewUrlParser: true,
@@ -41,6 +45,26 @@ async function insertGameDefaultData() {
       key: "player-save-data",
     });
 
+    if (!defaultPlayerSaveData) {
+      // path: public/GameDefaultData/PlayerSaveData.json
+      const jsonPath = path.join(
+        __dirname,
+        "public",
+        "GameDefaultData",
+        "PlayerSaveData.json",
+      );
+
+      // 讀取並解析 JSON 檔案
+      const rawData = fs.readFileSync(jsonPath, "utf-8");
+      const localJsonData = JSON.parse(rawData);
+
+      // 寫入資料庫，並將結果存回變數
+      defaultPlayerSaveData = await GameDefaultDataModel.create({
+        key: "player-save-data",
+        data: localJsonData,
+      });
+    }
+
     console.log("資料庫連接、初始化成功");
     console.log("歡迎使用 GEG-Server！目前版本: " + myPackage.version);
   } catch (err) {
@@ -48,39 +72,40 @@ async function insertGameDefaultData() {
   }
 }
 
+// 配置 CORS
+app.use(
+  cors({
+    origin: "http://" + process.env.MONGO_HOST + ":5050", // 允許 Unity 遊戲網頁的跨域請求
+  }),
+);
+
 insertGameDefaultData();
 
 // 使用 body-parser 中間件來解析 application/x-www-form-urlencoded 格式的數據
 // 這是獲取WWWform必要的解析
 app.use(bodyParser.urlencoded({ extended: true }));
 
-// 配置 CORS
-app.use(
-  cors({
-    origin: "http://140.134.25.64:5050", // 允許 Unity 遊戲網頁的跨域請求
-  })
-);
-
-app.get("/", (req, res) => res.send("Hello World!"));
 app.post("/SendEventTracker", function (req, res) {
   console.log("SendEventTracker");
   const { eventData } = req.body;
   let transformData = JSON.parse(eventData);
 
-  EventDataModel.create({ 
-    player: transformData.player, 
-    eventName: transformData.eventName, 
-    eventResult: transformData.eventResult, 
-    gameScene: transformData.gameScene, 
-    eventTime: new Date(transformData.eventTime)
-  }).catch((e) => {
-    console.log("create failed" + e);
-    res.status(500).send("error");
-  }).then(result => {
-    if(result != undefined){
-      res.status(200).send("success");
-    }
-  });
+  EventDataModel.create({
+    player: transformData.player,
+    eventName: transformData.eventName,
+    eventDetail: transformData.eventDetail,
+    gameScene: transformData.gameScene,
+    eventTime: new Date(transformData.eventTime),
+  })
+    .catch((e) => {
+      console.log("create failed" + e);
+      res.status(500).send("error");
+    })
+    .then((result) => {
+      if (result != undefined) {
+        res.status(200).send("success");
+      }
+    });
 });
 
 app.get("/getGlobalLeaderBoardData", function (req, res) {
