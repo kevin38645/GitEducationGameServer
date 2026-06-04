@@ -22,6 +22,7 @@ const app = express();
 
 //GameDefaultData
 let defaultPlayerSaveData;
+let is_debug_mode = false;
 
 async function insertGameDefaultData() {
   try {
@@ -105,7 +106,9 @@ insertGameDefaultData();
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.post("/SendEventTracker", function (req, res) {
-  console.log("SendEventTracker");
+  if (is_debug_mode) {
+    console.log("SendEventTracker");
+  }
   const { eventData } = req.body;
   let transformData = JSON.parse(eventData);
 
@@ -128,7 +131,9 @@ app.post("/SendEventTracker", function (req, res) {
 });
 
 app.get("/getGlobalLeaderBoardData", function (req, res) {
-  console.log("Get getGlobalLeaderBoardData");
+  if (is_debug_mode) {
+    console.log("Get getGlobalLeaderBoardData");
+  }
   const leaderBoardType = req.query.type;
   const stageName = req.query.stageName;
 
@@ -226,8 +231,9 @@ app.get("/getGlobalLeaderBoardData", function (req, res) {
 });
 
 app.post("/UpdateGlobalLeaderBoardData", function (req, res) {
-  console.log("POST UpdateGlobalLeaderBoardData");
-
+  if (is_debug_mode) {
+    console.log("POST UpdateGlobalLeaderBoardData");
+  }
   const { leaderBoardType } = req.body;
   let newPlayerData = null;
   switch (leaderBoardType) {
@@ -263,14 +269,18 @@ app.post("/UpdateGlobalLeaderBoardData", function (req, res) {
 });
 
 app.post("/UpdatePlayerData", function (req, res) {
-  console.log("POST UpdatePlayerData");
+  if (is_debug_mode) {
+    console.log("POST UpdatePlayerData");
+  }
   const { userName, saveData } = req.body;
   updatePlayerSaveData(userName, saveData);
   res.json({ result: "PlayerSaveData Uploaded" });
 });
 
 app.post("/signUp", function (req, res) {
-  console.log("POST signUp");
+  if (is_debug_mode) {
+    console.log("POST signUp");
+  }
   const { username, password } = req.body;
 
   PlayerSaveDataModel.findOne({ username: username }).then((result) => {
@@ -288,7 +298,9 @@ app.post("/signUp", function (req, res) {
 });
 
 app.post("/login", function (req, res) {
-  console.log("GET login");
+  if (is_debug_mode) {
+    console.log("GET login");
+  }
   const { username, password } = req.body;
 
   PlayerSaveDataModel.findOne({ username: username }).then((result) => {
