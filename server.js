@@ -41,6 +41,7 @@ async function insertGameDefaultData() {
       useUnifiedTopology: true,
     });
 
+    // Step 1: Get player default save data
     defaultPlayerSaveData = await GameDefaultDataModel.findOne({
       key: "player-save-data",
     });
@@ -63,6 +64,24 @@ async function insertGameDefaultData() {
         key: "player-save-data",
         data: localJsonData,
       });
+    }
+
+    // Step 2: Get all default global leaderboard data
+    const leaderboardCount = await GlobalLeaderBoardDataModel.countDocuments();
+    if (leaderboardCount === 0) {
+      const leaderboardJsonPath = path.join(
+        __dirname,
+        "public",
+        "GameDefaultData",
+        "globalleaderboarddatas-collection.json",
+      );
+      const leaderboardRawData = fs.readFileSync(leaderboardJsonPath, "utf-8");
+      const leaderboardListData = JSON.parse(leaderboardRawData);
+
+      await GlobalLeaderBoardDataModel.insertMany(leaderboardListData);
+      console.log(
+        `Initialize ${leaderboardListData.length} leaderboard data successfully.`,
+      );
     }
 
     console.log("資料庫連接、初始化成功");
